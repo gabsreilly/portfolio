@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stellar: Tokenization One-Pager</title>
+<style>
+  :root{
+    --ink:#0A0A12;
+    --paper:#FFFFFF;
+    --accent:#5B3DF5;
+    --accent-ink:#2A1A8C;
+    --muted:#5B5F6B;
+    --line:#E4E4EA;
+    --panel:#F5F4FB;
+    --stellar-col:#0A0A12;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:#DADADF;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:8.5in;
+    height:11in;
+    background:var(--paper);
+    margin:0.25in auto;
+    padding:0.42in 0.55in 0.3in 0.55in;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+  }
+  @media print{
+    body{background:none;}
+    .page{margin:0;box-shadow:none;page-break-after:always;}
+  }
+  .page:not(:print){box-shadow:0 4px 24px rgba(0,0,0,0.18);}
+
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:9.5px;
+    font-weight:700;
+    color:var(--accent-ink);
+    margin:0 0 6px 0;
+  }
+  h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.01em;}
+  p{margin:0;}
+
+  /* ---------- HEADER ---------- */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:14px;
+  }
+  .wordmark{
+    font-size:19px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .wordmark span{color:var(--accent);}
+  .topbar .tag{
+    font-size:10px;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    font-weight:600;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{margin-bottom:20px;}
+  .hero h1{
+    font-size:30px;
+    line-height:1.12;
+    max-width:9.2in;
+    margin-bottom:10px;
+  }
+  .hero .sub{
+    font-size:13px;
+    line-height:1.5;
+    color:#20222B;
+    max-width:6.3in;
+    margin-bottom:14px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:7px;}
+  .chip{
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:5px 12px;
+    font-size:10.5px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--panel);
+  }
+
+  /* ---------- TRUSTED BY ---------- */
+  .trustedby{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:12px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    margin-bottom:22px;
+    flex-wrap:wrap;
+  }
+  .trustedby .label{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .trustedby .names{
+    font-size:12px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .trustedby .names span{color:var(--muted);font-weight:400;margin:0 6px;}
+
+  /* ---------- PILLARS ---------- */
+  .section-head{margin-bottom:6px;}
+  .section-head h2{font-size:17px;}
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .pillar{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px;
+  }
+  .pillar .num{
+    font-size:10px;
+    font-weight:800;
+    color:var(--accent);
+    letter-spacing:0.05em;
+    margin-bottom:6px;
+  }
+  .pillar h3{font-size:13px;margin-bottom:6px;}
+  .pillar p{font-size:11px;line-height:1.45;color:#33363F;}
+
+  /* ---------- CONSENSUS ---------- */
+  .consensus{
+    background:var(--ink);
+    color:#fff;
+    border-radius:14px;
+    padding:20px 22px;
+    margin-bottom:20px;
+    display:flex;
+    gap:22px;
+  }
+  .consensus .left{flex:1.05;}
+  .consensus .right{flex:0.95;border-left:1px solid rgba(255,255,255,0.15);padding-left:22px;display:flex;flex-direction:column;justify-content:center;}
+  .consensus .eyebrow{color:#B9A9FF;}
+  .consensus h2{font-size:19px;color:#fff;line-height:1.2;margin-bottom:10px;}
+  .consensus p{font-size:11.3px;line-height:1.55;color:#D6D6E2;margin-bottom:10px;}
+  .consensus p:last-child{margin-bottom:0;}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .fact{}
+  .fact .n{font-size:19px;font-weight:800;color:#fff;}
+  .fact .l{font-size:9.5px;color:#B4B4C6;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+
+  /* ---------- PROOF STRIP ---------- */
+  .proof{
+    margin-top:auto;
+  }
+  .proof .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:12px;
+  }
+  .stat-card{
+    border-top:3px solid var(--accent);
+    padding-top:8px;
+  }
+  .stat-card .n{font-size:20px;font-weight:800;letter-spacing:-0.01em;}
+  .stat-card .l{font-size:10px;line-height:1.4;color:var(--muted);margin-top:3px;}
+
+  .footer-note{
+    margin-top:16px;
+    font-size:8.5px;
+    color:#9A9CA6;
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- PAGE 2: TABLE ---------- */
+  .table-wrap{margin-bottom:7px;}
+  table.compare{width:100%;border-collapse:collapse;font-size:9.5px;}
+  table.compare th{
+    text-align:left;
+    font-size:9px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:5px 10px;
+    color:var(--muted);
+    border-bottom:2px solid var(--ink);
+    width:23%;
+  }
+  table.compare th.stellar-th{color:var(--ink);font-weight:800;}
+  table.compare th:first-child{width:15%;}
+  table.compare td{
+    padding:6px 10px;
+    vertical-align:top;
+    border-bottom:1px solid var(--line);
+    line-height:1.3;
+    color:#2A2C34;
+  }
+  table.compare td.feature{font-weight:700;color:var(--ink);}
+  table.compare td.feature .fsub{font-weight:400;color:var(--muted);font-size:8.5px;display:block;margin-top:2px;}
+  table.compare td.stellar-td{
+    background:var(--panel);
+    font-weight:600;
+    color:var(--accent-ink);
+    border-left:2px solid var(--accent);
+  }
+
+  /* ---------- GUARANTEES ---------- */
+  .guarantees{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:7px;
+    margin-bottom:7px;
+  }
+  .g-card{
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:7px 8px;
+    text-align:left;
+  }
+  .g-card .tag{font-size:8px;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent-ink);font-weight:800;}
+  .g-card .val{font-size:13px;font-weight:800;margin:2px 0 3px 0;}
+  .g-card .desc{font-size:8.7px;line-height:1.22;color:#40424C;}
+
+  /* ---------- VALIDATORS ---------- */
+  .validators{
+    display:flex;
+    gap:14px;
+    margin-bottom:7px;
+  }
+  .validators .left{flex:1.1;}
+  .validators .right{flex:0.9;background:var(--panel);border-radius:10px;padding:9px 12px;}
+  .validators p.sub{font-size:10.2px;line-height:1.32;color:#33363F;margin:5px 0 7px 0;}
+  .vnames{font-size:10.5px;line-height:1.55;color:var(--ink);}
+  .vnames b{font-weight:700;}
+  .newtag{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    font-size:8px;
+    font-weight:800;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    border-radius:4px;
+    padding:1px 5px;
+    margin-left:5px;
+    vertical-align:middle;
+  }
+  .validators blockquote{
+    font-size:9.8px;
+    line-height:1.28;
+    font-style:italic;
+    color:#20222B;
+    margin:0 0 6px 0;
+  }
+  .validators cite{
+    font-style:normal;
+    font-size:9.5px;
+    color:var(--muted);
+    display:block;
+  }
+  .validators cite b{color:var(--ink);}
+
+  /* ---------- QUOTE + PULLSTAT ---------- */
+  .row2{display:flex;gap:12px;margin-bottom:7px;}
+  .quote-block{
+    flex:1.4;
+    background:var(--ink);
+    color:#fff;
+    border-radius:12px;
+    padding:10px 14px;
+  }
+  .quote-block .eyebrow{color:#B9A9FF;margin-bottom:3px;}
+  .quote-block blockquote{
+    font-size:10.3px;
+    line-height:1.3;
+    margin:3px 0 6px 0;
+    color:#fff;
+  }
+  .quote-block cite{font-style:normal;font-size:9px;color:#B4B4C6;}
+  .quote-block cite b{color:#fff;}
+
+  .pullstat{
+    flex:1;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:left;
+  }
+  .pullstat .n{font-size:25px;font-weight:800;color:var(--accent-ink);line-height:1;}
+  .pullstat .n2{font-size:10.5px;font-weight:700;color:var(--ink);margin-top:3px;}
+  .pullstat .l{font-size:9px;color:var(--muted);margin-top:4px;line-height:1.3;}
+
+  /* ---------- CLOSE ---------- */
+  .close{
+    margin-top:auto;
+    border-top:2px solid var(--ink);
+    padding-top:8px;
+  }
+  .close-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;}
+  .close h2{font-size:14.5px;line-height:1.16;max-width:5in;}
+  .close p{font-size:9.3px;line-height:1.32;color:#33363F;max-width:5in;margin-top:4px;}
+  .cta{
+    background:var(--accent);
+    color:#fff;
+    border-radius:8px;
+    padding:8px 15px;
+    font-size:10.5px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .cta span{display:block;font-size:8px;font-weight:500;color:#E4DCFF;margin-top:2px;}
+  .legal{
+    margin-top:6px;
+    font-size:7px;
+    line-height:1.35;
+    color:#9A9CA6;
+    border-top:1px solid var(--line);
+    padding-top:5px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= PAGE 1 : FRONT ============= -->
+<div class="page">
+  <div class="topbar">
+    <div class="wordmark">STELLAR<span>·</span></div>
+    <div class="tag">Tokenization / Regulated Assets</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">Tokenization</div>
+    <h1>Tokenize real-world assets on a network you can trust.</h1>
+    <p class="sub">Institutions are moving regulated assets onto public networks. The decision that matters most is which network they can trust to hold them. On Stellar, that trust is built into the protocol.</p>
+    <div class="chips">
+      <div class="chip">Treasuries</div>
+      <div class="chip">Sovereign Bonds</div>
+      <div class="chip">Real Estate</div>
+      <div class="chip">Gold</div>
+      <div class="chip">Private Credit</div>
+      <div class="chip">Payments</div>
+    </div>
+  </div>
+
+  <div class="trustedby">
+    <div class="label">Trusted by institutions including</div>
+    <div class="names">Franklin Templeton<span>·</span>WisdomTree<span>·</span>U.S. Bank<span>·</span>abrdn<span>·</span>DTCC<span>·</span>Republic of the Marshall Islands</div>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">The Foundation</div>
+    <h2>Three things decide whether a network earns trust.</h2>
+  </div>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="num">01 · REPUTATION</div>
+      <h3>A decade in production</h3>
+      <p>12 years running in public, with regulated financial firms building on the network.</p>
+    </div>
+    <div class="pillar">
+      <div class="num">02 · RELIABILITY</div>
+      <h3>Uptime that holds</h3>
+      <p>99.999% uptime over 12 years. The network works the same way every day.</p>
+    </div>
+    <div class="pillar">
+      <div class="num">03 · SECURITY</div>
+      <h3>Resilient by design</h3>
+      <p>Safety starts at the protocol, which keeps running even when individual participants fail.</p>
+    </div>
+  </div>
+
+  <div class="consensus">
+    <div class="left">
+      <div class="eyebrow">The Stellar Consensus Protocol</div>
+      <h2>Proof of agreement, not a race for rewards.</h2>
+      <p>A node joins validation only when the validators already on the network add it to their trusted set. Every validator is known and named. Compute or capital alone cannot buy a seat.</p>
+      <p>There is no mining and no staking. Validators earn no per-transaction rewards, and fees are burned. Blocks settle in about 5.8 seconds, final the moment they're created. If validators disagree, the network pauses. It will not settle a transaction it cannot fully verify.</p>
+    </div>
+    <div class="right">
+      <div class="facts">
+        <div class="fact"><div class="n">5.8s</div><div class="l">Block time, final on settlement</div></div>
+        <div class="fact"><div class="n">0</div><div class="l">Per-transaction validator rewards</div></div>
+        <div class="fact"><div class="n">100%</div><div class="l">Validators known and named</div></div>
+        <div class="fact"><div class="n">0</div><div class="l">Mining or staking required</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="proof">
+    <div class="section-head" style="margin-bottom:0;">
+      <div class="eyebrow">The Proof</div>
+      <h2>Serious institutions have already made this decision.</h2>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="n">$3.11B</div>
+        <div class="l">In real-world assets issued on Stellar today</div>
+      </div>
+      <div class="stat-card">
+        <div class="n">67 / 11</div>
+        <div class="l">Tokenized products from 11 regulated issuers, including Franklin Templeton, WisdomTree, and abrdn</div>
+      </div>
+      <div class="stat-card">
+        <div class="n">1H 2027</div>
+        <div class="l">DTCC brings DTC-custodied assets and institutional clearing to the network</div>
+      </div>
+      <div class="stat-card">
+        <div class="n">1st</div>
+        <div class="l">Sovereign bond on a public network: the Republic of the Marshall Islands, USD-denominated</div>
+      </div>
+    </div>
+    <div class="footer-note">
+      <span>Why Stellar: Tokenization</span>
+      <span>1 / 2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============= PAGE 2 : BACK ============= -->
+<div class="page">
+  <div class="topbar">
+    <div class="wordmark">STELLAR<span>·</span></div>
+    <div class="tag">How Stellar Compares</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Case for Proof of Agreement</div>
+      <h2>How Stellar compares</h2>
+    </div>
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Private chains</th>
+          <th>Other public chains</th>
+          <th class="stellar-th">Stellar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="feature">Network resilience<span class="fsub">Who holds power, and how reliable it is</span></td>
+          <td>One party controls the network. Power and risk are concentrated.</td>
+          <td>Power sits with the largest coin holders. L2s recentralize on a single sequencer.</td>
+          <td class="stellar-td">Open and decentralized, with no single point of failure. 12+ years at 99.999% uptime.</td>
+        </tr>
+        <tr>
+          <td class="feature">Network control<span class="fsub">Who secures it, and who you have to trust</span></td>
+          <td>You trust the operator. Censorship and favoritism are possible.</td>
+          <td>Implied trust: rights go to the largest, often anonymous, validators, who earn fees.</td>
+          <td class="stellar-td">Informed trust: validators are public, named, and earn no fees, cutting MEV and OFAC risk.</td>
+        </tr>
+        <tr>
+          <td class="feature">Settlement finality<span class="fsub">Whether settlement meets institutional (PFMI) standards</span></td>
+          <td>Relies on a central operator, a single point of failure.</td>
+          <td>Probabilistic finality, or off-chain on L2s, where confirmed transactions can still fail to settle.</td>
+          <td class="stellar-td">Deterministic finality in under 6 seconds, on-chain and PFMI-aligned.</td>
+        </tr>
+        <tr>
+          <td class="feature">Asset controls<span class="fsub">Whether issuers can meet regulatory requirements</span></td>
+          <td>Controls exist, but on-chain data is not independently verifiable.</td>
+          <td>No native controls. Issuers rely on smart contracts, and validators are anonymous.</td>
+          <td class="stellar-td">Native freeze, clawback, allowlisting, and KYC/AML, with no smart contracts needed.</td>
+        </tr>
+        <tr>
+          <td class="feature">Cost efficiency<span class="fsub">How predictable transaction costs are</span></td>
+          <td>Hidden operational fees, with costs from siloed liquidity.</td>
+          <td>Volatile fees on Ethereum, with MEV and front-running risk.</td>
+          <td class="stellar-td">Fixed fees near $0.0004, predictable even at peak, with low manipulation risk.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head">
+    <div class="eyebrow">What That Means For Your Assets</div>
+    <h2>Five guarantees, built into the protocol.</h2>
+  </div>
+  <div class="guarantees">
+    <div class="g-card">
+      <div class="tag">Control</div>
+      <div class="val">Native</div>
+      <div class="desc">Freeze, claw back, and enforce KYC on your own assets at the protocol, with no smart contracts to maintain.</div>
+    </div>
+    <div class="g-card">
+      <div class="tag">Finality</div>
+      <div class="val">&lt; 6 sec</div>
+      <div class="desc">Delivery and payment settle in seconds and are final.</div>
+    </div>
+    <div class="g-card">
+      <div class="tag">Auditability</div>
+      <div class="val">On the record</div>
+      <div class="desc">Every validator and every decision is public, giving you a clean audit trail.</div>
+    </div>
+    <div class="g-card">
+      <div class="tag">OFAC</div>
+      <div class="val">By design</div>
+      <div class="desc">Settlement never pays an anonymous party that could be sanctioned.</div>
+    </div>
+    <div class="g-card">
+      <div class="tag">Reach</div>
+      <div class="val">170+</div>
+      <div class="desc">Countries with cash access, for real distribution and a real exit.</div>
+    </div>
+  </div>
+
+  <div class="validators">
+    <div class="left">
+      <div class="eyebrow">Who Secures The Network</div>
+      <h2 style="font-size:16px;margin-bottom:8px;">Stellar is secured by publicly named institutions.</h2>
+      <p class="sub">Tier 1 validators are the backbone of the network, recognizable organizations that run geographically distributed nodes to the highest standards of uptime. They earn no financial return for it. The role exists to safeguard the network, and every institution chooses exactly which peers it trusts.</p>
+      <div class="vnames">
+        <b>Franklin Templeton</b> · <b>MoneyGram</b><span class="newtag">New</span> · <b>Figure Markets</b><span class="newtag">New</span> · <b>Range</b><span class="newtag">New</span><br>
+        Stellar Development Foundation · Blockdaemon · SatoshiPay · LOBSTR · Public Node · Creit Technologies
+      </div>
+    </div>
+    <div class="right">
+      <blockquote>"The organizations stepping up to run Tier 1 validators are not passive participants, they are companies that have built real businesses on Stellar and have a direct stake in the network's long-term security and neutrality. That's exactly what you want from the infrastructure layer of a global financial network."</blockquote>
+      <cite><b>Justin Rice</b><br>Vice President of Ecosystem Growth<br>Stellar Development Foundation</cite>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="quote-block">
+      <div class="eyebrow">In Their Words</div>
+      <blockquote>"For bank customers, we have to think about protections around know your customer, the ability to unwind transactions, the ability to claw back transactions. One of the great things about the Stellar platform is they have the ability at their base operating layer to freeze assets and unwind transactions."</blockquote>
+      <cite><b>Mike Villano</b><br>Senior Vice President, Head of Digital Asset Products, U.S. Bank</cite>
+    </div>
+    <div class="pullstat">
+      <div class="n">79.3M</div>
+      <div class="n2">Clawback operations executed on the network</div>
+      <div class="l">The controls regulated issuers rely on, already running in production.</div>
+    </div>
+  </div>
+
+  <div class="close">
+    <div class="close-top">
+      <div>
+        <div class="eyebrow">Open By Design</div>
+        <h2>A public network keeps your assets safe.</h2>
+        <p>Being public and decentralized is the source of the assurance. There is no single point of failure, and no company or competitor can seize the network or rewrite its rules. A regulator can audit the chain independently, which a private ledger cannot offer.</p>
+      </div>
+      <div class="cta">Connect with us<span>bd@stellar.org</span></div>
+    </div>
+    <div class="legal">
+      The Stellar Development Foundation (SDF) is a non-profit organization focused on expanding equitable access to the global financial system through blockchain technology. Figures and ecosystem references are current as of July 2026 and subject to change. References to third-party products, services, or organizations do not imply endorsement unless expressly stated.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
