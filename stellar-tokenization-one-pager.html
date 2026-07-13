@@ -99,32 +99,34 @@
     background:var(--panel);
   }
 
-  /* ---------- TRUSTED BY ---------- */
-  .trustedby{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    padding:12px 0;
-    border-top:1px solid var(--line);
-    border-bottom:1px solid var(--line);
-    margin-bottom:22px;
-    flex-wrap:wrap;
-  }
-  .trustedby .label{
-    font-size:9.5px;
-    text-transform:uppercase;
-    letter-spacing:0.1em;
-    color:var(--muted);
-    font-weight:700;
-    white-space:nowrap;
-  }
-  .trustedby .names{
+  /* ---------- BRIDGE + SO WHAT ---------- */
+  .bridge{
     font-size:12px;
-    font-weight:700;
-    color:var(--ink);
-    letter-spacing:-0.01em;
+    line-height:1.45;
+    color:#33363F;
+    margin-bottom:16px;
+    max-width:6.5in;
   }
-  .trustedby .names span{color:var(--muted);font-weight:400;margin:0 6px;}
+  .sowhat{
+    background:var(--panel);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-top:18px;
+  }
+  .sowhat p{
+    font-size:11.5px;
+    line-height:1.45;
+    color:#20222B;
+    margin:0;
+  }
+  .page-footer{
+    margin-top:auto;
+    padding-top:16px;
+    font-size:8.5px;
+    color:#9A9CA6;
+    display:flex;
+    justify-content:space-between;
+  }
 
   /* ---------- PILLARS ---------- */
   .section-head{margin-bottom:6px;}
@@ -160,41 +162,47 @@
     display:flex;
     gap:22px;
   }
-  .consensus .left{flex:1.05;}
-  .consensus .right{flex:0.95;border-left:1px solid rgba(255,255,255,0.15);padding-left:22px;display:flex;flex-direction:column;justify-content:center;}
+  .consensus .left{flex:1;}
   .consensus .eyebrow{color:#B9A9FF;}
   .consensus h2{font-size:19px;color:#fff;line-height:1.2;margin-bottom:10px;}
   .consensus p{font-size:11.3px;line-height:1.55;color:#D6D6E2;margin-bottom:10px;}
   .consensus p:last-child{margin-bottom:0;}
-  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-  .fact{}
-  .fact .n{font-size:19px;font-weight:800;color:#fff;}
-  .fact .l{font-size:9.5px;color:#B4B4C6;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
-
-  /* ---------- PROOF STRIP ---------- */
-  .proof{
-    margin-top:auto;
-  }
+  /* ---------- PROOF ---------- */
+  .proof{margin-bottom:14px;}
   .proof .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:14px;
     margin-top:12px;
   }
+  .proof-logos{
+    margin-top:10px;
+    padding:10px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .proof-logos .label{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--muted);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .proof-logos .names{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+    line-height:1.5;
+  }
+  .proof-logos .names span{color:var(--muted);font-weight:400;margin:0 5px;}
   .stat-card{
     border-top:3px solid var(--accent);
     padding-top:8px;
   }
   .stat-card .n{font-size:20px;font-weight:800;letter-spacing:-0.01em;}
   .stat-card .l{font-size:10px;line-height:1.4;color:var(--muted);margin-top:3px;}
-
-  .footer-note{
-    margin-top:16px;
-    font-size:8.5px;
-    color:#9A9CA6;
-    display:flex;
-    justify-content:space-between;
-  }
 
   /* ---------- PAGE 2: TABLE ---------- */
   .table-wrap{margin-bottom:7px;}
@@ -226,23 +234,6 @@
     color:var(--accent-ink);
     border-left:2px solid var(--accent);
   }
-
-  /* ---------- GUARANTEES ---------- */
-  .guarantees{
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-    gap:7px;
-    margin-bottom:7px;
-  }
-  .g-card{
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:7px 8px;
-    text-align:left;
-  }
-  .g-card .tag{font-size:8px;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent-ink);font-weight:800;}
-  .g-card .val{font-size:13px;font-weight:800;margin:2px 0 3px 0;}
-  .g-card .desc{font-size:8.7px;line-height:1.22;color:#40424C;}
 
   /* ---------- VALIDATORS ---------- */
   .validators{
@@ -368,11 +359,6 @@
     </div>
   </div>
 
-  <div class="trustedby">
-    <div class="label">Trusted by institutions including</div>
-    <div class="names">Franklin Templeton<span>·</span>WisdomTree<span>·</span>U.S. Bank<span>·</span>abrdn<span>·</span>DTCC<span>·</span>Republic of the Marshall Islands</div>
-  </div>
-
   <div class="section-head">
     <div class="eyebrow">The Foundation</div>
     <h2>Three things decide whether a network earns trust.</h2>
@@ -395,50 +381,24 @@
     </div>
   </div>
 
+  <p class="bridge">The Stellar Consensus Protocol is how Stellar delivers all three.</p>
+
   <div class="consensus">
     <div class="left">
       <div class="eyebrow">The Stellar Consensus Protocol</div>
       <h2>Proof of agreement, not a race for rewards.</h2>
-      <p>A node joins validation only when the validators already on the network add it to their trusted set. Every validator is known and named. Compute or capital alone cannot buy a seat.</p>
-      <p>There is no mining and no staking. Validators earn no per-transaction rewards, and fees are burned. Blocks settle in about 5.8 seconds, final the moment they're created. If validators disagree, the network pauses. It will not settle a transaction it cannot fully verify.</p>
-    </div>
-    <div class="right">
-      <div class="facts">
-        <div class="fact"><div class="n">5.8s</div><div class="l">Block time, final on settlement</div></div>
-        <div class="fact"><div class="n">0</div><div class="l">Per-transaction validator rewards</div></div>
-        <div class="fact"><div class="n">100%</div><div class="l">Validators known and named</div></div>
-        <div class="fact"><div class="n">0</div><div class="l">Mining or staking required</div></div>
-      </div>
+      <p>Stellar is secured by institutions that choose their own peers. Each one is publicly known and named. You cannot buy your way in.</p>
+      <p>These institutions earn no fee from your transactions. Fees are burned, which removes the reward that drives reordering and manipulation on other networks. Settlement completes in about 5.8 seconds. Once it clears, it is final. All institutions must agree before a transaction reaches that state.</p>
     </div>
   </div>
 
-  <div class="proof">
-    <div class="section-head" style="margin-bottom:0;">
-      <div class="eyebrow">The Proof</div>
-      <h2>Serious institutions have already made this decision.</h2>
-    </div>
-    <div class="stats">
-      <div class="stat-card">
-        <div class="n">$3.11B</div>
-        <div class="l">In real-world assets issued on Stellar today</div>
-      </div>
-      <div class="stat-card">
-        <div class="n">67 / 11</div>
-        <div class="l">Tokenized products from 11 regulated issuers, including Franklin Templeton, WisdomTree, and abrdn</div>
-      </div>
-      <div class="stat-card">
-        <div class="n">1H 2027</div>
-        <div class="l">DTCC brings DTC-custodied assets and institutional clearing to the network</div>
-      </div>
-      <div class="stat-card">
-        <div class="n">1st</div>
-        <div class="l">Sovereign bond on a public network: the Republic of the Marshall Islands, USD-denominated</div>
-      </div>
-    </div>
-    <div class="footer-note">
-      <span>Why Stellar: Tokenization</span>
-      <span>1 / 2</span>
-    </div>
+  <div class="sowhat">
+    <p>For regulated assets, that means settlement is final in seconds, operators are known institutions, and freeze, clawback, and KYC are built into the protocol.</p>
+  </div>
+
+  <div class="page-footer">
+    <span>Why Stellar: Tokenization</span>
+    <span>1 / 2</span>
   </div>
 </div>
 
@@ -498,35 +458,28 @@
     </table>
   </div>
 
-  <div class="section-head">
-    <div class="eyebrow">What That Means For Your Assets</div>
-    <h2>Five guarantees, built into the protocol.</h2>
-  </div>
-  <div class="guarantees">
-    <div class="g-card">
-      <div class="tag">Control</div>
-      <div class="val">Native</div>
-      <div class="desc">Freeze, claw back, and enforce KYC on your own assets at the protocol, with no smart contracts to maintain.</div>
+  <div class="proof">
+    <div class="section-head" style="margin-bottom:0;">
+      <div class="eyebrow">The Proof</div>
+      <h2>Serious institutions have already made this decision.</h2>
     </div>
-    <div class="g-card">
-      <div class="tag">Finality</div>
-      <div class="val">&lt; 6 sec</div>
-      <div class="desc">Delivery and payment settle in seconds and are final.</div>
+    <div class="proof-logos">
+      <div class="label">Trusted by institutions including</div>
+      <div class="names">Franklin Templeton<span>·</span>WisdomTree<span>·</span>U.S. Bank<span>·</span>abrdn<span>·</span>DTCC<span>·</span>Republic of the Marshall Islands</div>
     </div>
-    <div class="g-card">
-      <div class="tag">Auditability</div>
-      <div class="val">On the record</div>
-      <div class="desc">Every validator and every decision is public, giving you a clean audit trail.</div>
-    </div>
-    <div class="g-card">
-      <div class="tag">OFAC</div>
-      <div class="val">By design</div>
-      <div class="desc">Settlement never pays an anonymous party that could be sanctioned.</div>
-    </div>
-    <div class="g-card">
-      <div class="tag">Reach</div>
-      <div class="val">170+</div>
-      <div class="desc">Countries with cash access, for real distribution and a real exit.</div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="n">$3.11B</div>
+        <div class="l">In real-world assets issued on Stellar today</div>
+      </div>
+      <div class="stat-card">
+        <div class="n">67 / 11</div>
+        <div class="l">Tokenized products from 11 regulated issuers, including Franklin Templeton, WisdomTree, and abrdn</div>
+      </div>
+      <div class="stat-card">
+        <div class="n">1H 2027</div>
+        <div class="l">DTCC brings DTC-custodied assets and institutional clearing to the network</div>
+      </div>
     </div>
   </div>
 
